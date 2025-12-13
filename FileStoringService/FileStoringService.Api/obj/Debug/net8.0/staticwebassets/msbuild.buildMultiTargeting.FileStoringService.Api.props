@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\FileStoringService.Api.props" />
-</Project>
