@@ -1,0 +1,50 @@
+version: '3.8'
+
+services:
+  api-gateway:
+    build:
+      context: ./ApiGateway
+      dockerfile: ApiGateway.Api/Dockerfile
+    ports:
+      - "5000:80"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    depends_on:
+      - file-storing-service
+      - file-analysis-service
+    networks:
+      - plagiarism-net
+
+  file-storing-service:
+    build:
+      context: ./FileStoringService
+      dockerfile: FileStoringService.Api/Dockerfile
+    volumes:
+      - uploads:/data/uploads
+      - db-data:/data/db
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    networks:
+      - plagiarism-net
+
+  file-analysis-service:
+    build:
+      context: ./FileAnalysisService
+      dockerfile: FileAnalysisService.Api/Dockerfile
+    volumes:
+      - uploads:/data/uploads
+      - db-data:/data/db
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    networks:
+      - plagiarism-net
+
+volumes:
+  uploads:
+    driver: local
+  db-data:
+    driver: local
+
+networks:
+  plagiarism-net:
+    driver: bridge
