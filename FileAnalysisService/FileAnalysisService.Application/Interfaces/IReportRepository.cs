@@ -2,6 +2,9 @@
 
 namespace FileAnalysisService.Application.Interfaces
 {
+    /// <summary>
+    /// Интерфейс репозитория работы с отчётами анализа.
+    /// </summary>
     public interface IReportRepository
     {
         Task AddAsync(AnalysisReport report);

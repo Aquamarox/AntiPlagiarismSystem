@@ -4,6 +4,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace FileStoringService.Api.Controllers
 {
+    /// <summary>
+    /// Контроллер для работы с файлами: загрузка, скачивание, список.
+    /// </summary>
     [ApiController]
     [Route("api/[controller]")]
     public class FilesController(IFileService fileService, IFileStorage fileStorage, ILogger<FilesController> logger) : ControllerBase
@@ -12,6 +15,9 @@ namespace FileStoringService.Api.Controllers
         private readonly IFileStorage _fileStorage = fileStorage;
         private readonly ILogger<FilesController> _logger = logger;
 
+        /// <summary>
+        /// Загружает файл студента.
+        /// </summary>
         [HttpPost]
         [RequestSizeLimit(50_000_000)]
         public async Task<IActionResult> Upload([FromForm] WorkDto dto)
@@ -54,6 +60,9 @@ namespace FileStoringService.Api.Controllers
             }
         }
 
+        /// <summary>
+        /// Скачивает файл по ID работы.
+        /// </summary>
         [HttpGet("{id:guid}")]
         public async Task<IActionResult> Download(Guid id)
         {
@@ -73,6 +82,9 @@ namespace FileStoringService.Api.Controllers
             return File(bytes, "application/octet-stream", fileName);
         }
 
+        /// <summary>
+        /// Получает список всех работ.
+        /// </summary>
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {

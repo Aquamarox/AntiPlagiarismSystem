@@ -2,6 +2,9 @@
 
 namespace FileStoringService.Application.Interfaces
 {
+    /// <summary>
+    /// Интерфейс репозитория работы.
+    /// </summary>
     public interface IWorkRepository
     {
         Task AddAsync(Work work);

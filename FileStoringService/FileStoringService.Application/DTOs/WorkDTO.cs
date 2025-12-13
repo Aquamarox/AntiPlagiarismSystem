@@ -2,6 +2,9 @@
 
 namespace FileStoringService.Application.DTOs
 {
+    /// <summary>
+    /// DTO для загрузки работы студента.
+    /// </summary>
     public class WorkDto
     {
         public string StudentName { get; set; } = string.Empty;

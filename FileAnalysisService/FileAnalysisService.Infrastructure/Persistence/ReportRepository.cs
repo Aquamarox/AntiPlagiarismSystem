@@ -4,6 +4,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FileAnalysisService.Infrastructure.Persistence
 {
+    /// <summary>
+    /// Репозиторий для работы с сущностью <see cref="AnalysisReport"/>.
+    /// </summary>
     public class ReportRepository(AnalysisDbContext db) : IReportRepository
     {
         private readonly AnalysisDbContext _db = db;

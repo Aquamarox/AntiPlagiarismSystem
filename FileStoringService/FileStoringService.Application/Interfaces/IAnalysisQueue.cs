@@ -7,6 +7,9 @@ using System.Threading.Tasks;
 
 namespace FileStoringService.Application.Interfaces
 {
+    /// <summary>
+    /// Интерфейс очереди для отправки работы на анализ.
+    /// </summary>
     public interface IAnalysisQueue
     {
         void Enqueue(Work work);

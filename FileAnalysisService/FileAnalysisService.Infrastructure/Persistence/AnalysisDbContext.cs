@@ -3,6 +3,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FileAnalysisService.Infrastructure.Persistence
 {
+    /// <summary>
+    /// Контекст базы данных для хранения отчётов анализа.
+    /// </summary>
     public class AnalysisDbContext(DbContextOptions<AnalysisDbContext> options) : DbContext(options)
     {
         public DbSet<AnalysisReport> AnalysisReports { get; set; } = default!;

@@ -1,5 +1,8 @@
 ﻿namespace FileStoringService.Domain.Entities
 {
+    /// <summary>
+    /// Сущность "Работа студента".
+    /// </summary>
     public class Work
     {
         public Guid Id { get; set; } = Guid.NewGuid();

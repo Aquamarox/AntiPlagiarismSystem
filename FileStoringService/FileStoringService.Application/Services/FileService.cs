@@ -5,6 +5,9 @@ using Microsoft.Extensions.Logging;
 
 namespace FileStoringService.Application.Services
 {
+    /// <summary>
+    /// Сервис работы с файлами: сохранение, получение, список всех.
+    /// </summary>
     public class FileService(IWorkRepository repo, IFileStorage storage, IAnalysisQueue queue, ILogger<FileService> logger) : IFileService
     {
         private readonly IWorkRepository _repo = repo;
@@ -12,6 +15,9 @@ namespace FileStoringService.Application.Services
         private readonly IAnalysisQueue _queue = queue;
         private readonly ILogger<FileService> _logger = logger;
 
+        /// <summary>
+        /// Сохраняет файл работы студента и помещает её в очередь на анализ.
+        /// </summary>
         public async Task<Work> SaveFileAsync(WorkDto dto)
         {
             _logger.LogInformation("Начало сохранения работы. StudentName='{StudentName}', AssignmentName='{AssignmentName}', Файл={HasFile}",
@@ -51,11 +57,18 @@ namespace FileStoringService.Application.Services
             return work;
         }
 
+
+        /// <summary>
+        /// Получает работу по идентификатору.
+        /// </summary>
         public async Task<Work?> GetWorkAsync(Guid id)
         {
             return await _repo.GetAsync(id);
         }
 
+        /// <summary>
+        /// Получает все работы.
+        /// </summary>
         public async Task<IEnumerable<Work>> GetAllWorksAsync()
         {
             return await _repo.ListAllAsync();

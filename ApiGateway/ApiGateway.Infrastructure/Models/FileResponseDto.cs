@@ -1,5 +1,8 @@
 ﻿namespace ApiGateway.Infrastructure.Models
 {
+    /// <summary>
+    /// DTO для ответа при загрузке файла.
+    /// </summary>
     public class FileResponseDto
     {
         public Guid WorkId { get; set; }

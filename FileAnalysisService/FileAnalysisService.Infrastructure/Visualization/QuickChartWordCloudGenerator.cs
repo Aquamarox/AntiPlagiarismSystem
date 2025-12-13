@@ -5,6 +5,9 @@ using System.Text.Json;
 
 namespace FileAnalysisService.Infrastructure.Visualization
 {
+    /// <summary>
+    /// Генерация облака слов с использованием QuickChart API.
+    /// </summary>
     public class QuickChartWordCloudGenerator : IWordCloudGenerator
     {
         private readonly HttpClient _httpClient;

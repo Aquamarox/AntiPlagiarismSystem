@@ -2,6 +2,9 @@
 
 namespace ApiGateway.Infrastructure.Models
 {
+    /// <summary>
+    /// DTO для отправки файла на загрузку.
+    /// </summary>
     public class UploadWorkDto
     {
         public string StudentName { get; set; } = string.Empty;

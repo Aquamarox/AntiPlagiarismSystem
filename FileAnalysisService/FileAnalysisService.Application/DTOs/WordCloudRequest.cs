@@ -1,5 +1,8 @@
 ﻿namespace FileAnalysisService.Application.DTOs
 {
+    /// <summary>
+    /// DTO для запроса генерации облака слов.
+    /// </summary>
     public class WordCloudRequest
     {
         public string Text { get; set; } = null!;

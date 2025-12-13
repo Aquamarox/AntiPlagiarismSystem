@@ -4,8 +4,11 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ApiGateway.Api.Controllers
 {
+    /// <summary>
+    /// Контроллер для управления файлами и загрузками.
+    /// </summary>
     [ApiController]
-    [Route("api/[controller]")] // → /api/works
+    [Route("api/[controller]")]
     public class WorksController(IFileStoringGatewayService fileService) : ControllerBase
     {
         private readonly IFileStoringGatewayService _fileService = fileService;

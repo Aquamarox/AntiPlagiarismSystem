@@ -2,6 +2,9 @@
 
 namespace FileAnalysisService.Infrastructure.Storage
 {
+    /// <summary>
+    /// Чтение текстовых файлов с локальной файловой системы.
+    /// </summary>
     public class LocalFileReader : IFileReader
     {
         public Task<string> ReadTextAsync(string filePath)

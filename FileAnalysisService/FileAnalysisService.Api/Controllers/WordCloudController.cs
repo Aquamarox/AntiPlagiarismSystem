@@ -4,6 +4,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace FileAnalysisService.Api.Controllers
 {
+    /// <summary>
+    /// Контроллер для генерации облака слов по тексту работы.
+    /// </summary>
     [ApiController]
     [Route("api/wordcloud")]
     public class WordCloudController(
@@ -17,6 +20,9 @@ namespace FileAnalysisService.Api.Controllers
         private readonly IWordCloudGenerator _wordCloud = wordCloud;
         private readonly ILogger<WordCloudController> _logger = logger;
 
+        /// <summary>
+        /// Генерирует PNG облако слов для работы по workId.
+        /// </summary>
         [HttpGet("{workId}")]
         public async Task<IActionResult> GetWordCloud(string workId)
         {

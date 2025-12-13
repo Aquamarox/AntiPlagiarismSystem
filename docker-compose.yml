@@ -19,6 +19,8 @@ services:
     build:
       context: ./FileStoringService
       dockerfile: FileStoringService.Api/Dockerfile
+    ports:
+    - "5008:80"
     volumes:
       - uploads:/data/uploads
       - db-data:/data/db
@@ -31,6 +33,8 @@ services:
     build:
       context: ./FileAnalysisService
       dockerfile: FileAnalysisService.Api/Dockerfile
+    ports:
+    - "5009:80"
     volumes:
       - uploads:/data/uploads
       - db-data:/data/db

@@ -1,5 +1,8 @@
 ﻿namespace FileAnalysisService.Domain.Entities
 {
+    /// <summary>
+    /// Сущность отчёта анализа файла.
+    /// </summary>
     public class AnalysisReport
     {
         public Guid Id { get; set; } = Guid.NewGuid();

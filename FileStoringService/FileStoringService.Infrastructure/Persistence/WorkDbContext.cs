@@ -4,6 +4,9 @@ using Microsoft.EntityFrameworkCore;
 
 namespace FileStoringService.Infrastructure.Persistence
 {
+    /// <summary>
+    /// Контекст базы данных для работы с сущностью <see cref="Work"/>.
+    /// </summary>
     public class WorkDbContext(DbContextOptions<WorkDbContext> options) : DbContext(options)
     {
         public DbSet<Work> Works { get; set; } = default!;

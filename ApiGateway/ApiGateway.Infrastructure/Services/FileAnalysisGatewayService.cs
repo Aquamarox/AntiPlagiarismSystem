@@ -4,6 +4,9 @@ using System.Text.Json;
 
 namespace ApiGateway.Infrastructure.Services
 {
+    /// <summary>
+    /// Сервис для работы с FileAnalysisService через API Gateway.
+    /// </summary>
     public class FileAnalysisGatewayService : IFileAnalysisGatewayService
     {
         private readonly HttpClient _client;
@@ -19,6 +22,9 @@ namespace ApiGateway.Infrastructure.Services
             _client.BaseAddress = new Uri(baseUrl);
         }
 
+        /// <summary>
+        /// Получает список отчётов анализа по workId.
+        /// </summary>
         public async Task<List<AnalysisReportDto>> GetReportsAsync(string workId)
         {
             HttpResponseMessage response = await _client.GetAsync($"/api/analysis/{workId}");
@@ -27,6 +33,9 @@ namespace ApiGateway.Infrastructure.Services
             return JsonSerializer.Deserialize<List<AnalysisReportDto>>(json, JsonOptions)!;
         }
 
+        /// <summary>
+        /// Получает PNG облако слов по workId.
+        /// </summary>
         public async Task<byte[]> GetWordCloudAsync(string workId)
         {
             HttpResponseMessage response = await _client.GetAsync($"/api/wordcloud/{workId}");

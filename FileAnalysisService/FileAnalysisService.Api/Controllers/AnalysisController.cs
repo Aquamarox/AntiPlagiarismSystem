@@ -4,12 +4,18 @@ using System.Text.Json;
 
 namespace FileAnalysisService.Api.Controllers
 {
+    /// <summary>
+    /// Контроллер для управления анализом файлов.
+    /// </summary>
     [ApiController]
     [Route("api/[controller]")]
     public class AnalysisController(IAnalysisService analysis) : ControllerBase
     {
         private readonly IAnalysisService _analysis = analysis;
 
+        /// <summary>
+        /// Запускает анализ файла.
+        /// </summary>
         [HttpPost("start")]
         public async Task<IActionResult> StartAnalysis([FromBody] JsonElement body)
         {
@@ -47,6 +53,9 @@ namespace FileAnalysisService.Api.Controllers
             }
         }
 
+        /// <summary>
+        /// Получает отчёты анализа по workId.
+        /// </summary>
         [HttpGet("{workId}")]
         public async Task<IActionResult> GetReports(string workId)
         {

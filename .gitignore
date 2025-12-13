@@ -1,0 +1,19 @@
+# Visual Studio
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build folders
+bin/
+obj/
+
+# VS Code
+.vscode/
+
+# Docker
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

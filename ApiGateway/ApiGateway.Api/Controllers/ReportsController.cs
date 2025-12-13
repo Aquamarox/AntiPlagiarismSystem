@@ -3,6 +3,9 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace ApiGateway.Api.Controllers
 {
+    /// <summary>
+    /// Контроллер для получения отчётов анализа и облака слов.
+    /// </summary>
     [ApiController]
     [Route("api/works")]
     public class ReportsController(IFileAnalysisGatewayService analysisService) : ControllerBase

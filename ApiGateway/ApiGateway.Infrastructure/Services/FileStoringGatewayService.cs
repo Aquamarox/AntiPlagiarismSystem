@@ -5,6 +5,9 @@ using System.Text.Json;
 
 namespace ApiGateway.Infrastructure.Services
 {
+    /// <summary>
+    /// Сервис для работы с FileStoringService через API Gateway.
+    /// </summary>
     public class FileStoringGatewayService : IFileStoringGatewayService
     {
         private readonly HttpClient _client;
@@ -20,6 +23,9 @@ namespace ApiGateway.Infrastructure.Services
             _client.BaseAddress = new Uri(baseUrl);
         }
 
+        /// <summary>
+        /// Загружает работу студента в FileStoringService.
+        /// </summary>
         public async Task<FileResponseDto> UploadAsync(UploadWorkDto dto)
         {
             using MultipartFormDataContent content = new()
@@ -51,6 +57,9 @@ namespace ApiGateway.Infrastructure.Services
             };
         }
 
+        /// <summary>
+        /// Скачивает файл работы по идентификатору.
+        /// </summary>
         public async Task<(byte[] Content, string FileName)> DownloadAsync(Guid workId)
         {
             HttpResponseMessage response = await _client.GetAsync($"/api/files/{workId}");
@@ -61,6 +70,9 @@ namespace ApiGateway.Infrastructure.Services
             return (data, fileName);
         }
 
+        /// <summary>
+        /// Получает список всех загруженных работ.
+        /// </summary>
         public async Task<IEnumerable<WorkSummaryDto>> ListAllAsync()
         {
             HttpResponseMessage response = await _client.GetAsync("/api/files");

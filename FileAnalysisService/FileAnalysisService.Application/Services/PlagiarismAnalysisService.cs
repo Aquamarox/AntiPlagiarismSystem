@@ -7,6 +7,9 @@ using System.Text.RegularExpressions;
 
 namespace FileAnalysisService.Application.Services
 {
+    /// <summary>
+    /// Сервис анализа файлов на плагиат.
+    /// </summary>
     public class PlagiarismAnalysisService(
         IReportRepository repo,
         IFileReader reader,
@@ -19,6 +22,9 @@ namespace FileAnalysisService.Application.Services
         private readonly ILogger<PlagiarismAnalysisService> _logger = logger;
         private static readonly char[] separator = [' ', '\t', '\n', '\r'];
 
+        /// <summary>
+        /// Выполняет анализ файла, сравнивая его с предыдущими работами, и возвращает отчёт.
+        /// </summary>
         public async Task<AnalysisReport> AnalyzeFileAsync(string workId, string studentName, string filePath)
         {
             _logger.LogInformation("Начало анализа работы: WorkId={WorkId}, StudentName='{StudentName}', FilePath='{FilePath}'", workId, studentName, filePath);
@@ -65,6 +71,9 @@ namespace FileAnalysisService.Application.Services
             return newReport;
         }
 
+        /// <summary>
+        /// Получает список отчётов по указанной работе.
+        /// </summary>
         public async Task<List<AnalysisReportDto>> GetReportsByWorkIdAsync(string workId)
         {
             List<AnalysisReport> reports = await _repo.GetByWorkIdAsync(workId);
@@ -77,6 +86,9 @@ namespace FileAnalysisService.Application.Services
             }).ToList();
         }
 
+        /// <summary>
+        /// Преобразует текст в набор шинглов длиной k слов.
+        /// </summary>
         private static HashSet<string> TextToShingles(string text, int k)
         {
             string normalized = Regex.Replace(text.ToLowerInvariant(), @"[^\p{L}\p{N}\s]+", " ");
@@ -95,6 +107,9 @@ namespace FileAnalysisService.Application.Services
             return shingles;
         }
 
+        /// <summary>
+        /// Вычисляет коэффициент Жаккара для двух множеств шинглов.
+        /// </summary>
         private static double JaccardSimilarity(HashSet<string> a, HashSet<string> b)
         {
             if (a.Count == 0 && b.Count == 0)

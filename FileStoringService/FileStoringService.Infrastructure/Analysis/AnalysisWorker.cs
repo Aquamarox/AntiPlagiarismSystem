@@ -6,6 +6,9 @@ using FileStoringService.Domain.Entities;
 
 namespace FileStoringService.Infrastructure.Analysis
 {
+    /// <summary>
+    /// Фоновый сервис для отправки задач на анализ файлов.
+    /// </summary>
     public class AnalysisWorker(
         AnalysisBackgroundQueue queue,
         IHttpClientFactory httpClientFactory,
@@ -15,6 +18,9 @@ namespace FileStoringService.Infrastructure.Analysis
         private readonly IHttpClientFactory _httpClientFactory = httpClientFactory;
         private readonly ILogger<AnalysisWorker> _logger = logger;
 
+        /// <summary>
+        /// Основной цикл фонового сервиса.
+        /// </summary>
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
             _logger.LogInformation("AnalysisWorker запущен.");

@@ -1,5 +1,8 @@
 ﻿namespace FileStoringService.Infrastructure.Http
 {
+    /// <summary>
+    /// DTO для запроса на запуск анализа.
+    /// </summary>
     public class StartAnalysisRequest
     {
         public string WorkId { get; set; } = string.Empty;

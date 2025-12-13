@@ -4,6 +4,9 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace FileStoringService.Infrastructure.Analysis
 {
+    /// <summary>
+    /// Реализация очереди для уведомления о новых работах через HTTP.
+    /// </summary>
     public class HttpAnalysisNotifier(IServiceProvider serviceProvider) : IAnalysisQueue
     {
         private readonly IServiceProvider _serviceProvider = serviceProvider;

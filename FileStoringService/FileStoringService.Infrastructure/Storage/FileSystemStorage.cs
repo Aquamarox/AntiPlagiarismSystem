@@ -4,6 +4,9 @@ using Microsoft.Extensions.Configuration;
 
 namespace FileStoringService.Infrastructure.Storage
 {
+    /// <summary>
+    /// Сервис для сохранения и чтения файлов на файловой системе.
+    /// </summary>
     public class FileSystemStorage : IFileStorage
     {
         private readonly string _uploadPath;
@@ -16,6 +19,9 @@ namespace FileStoringService.Infrastructure.Storage
             _ = Directory.CreateDirectory(_uploadPath);
         }
 
+        /// <summary>
+        /// Сохраняет файл и возвращает путь к нему.
+        /// </summary>
         public async Task<string> SaveFileAsync(IFormFile file, CancellationToken ct = default)
         {
             string safeName = $"{Guid.NewGuid()}_{Path.GetFileName(file.FileName)}";
@@ -27,6 +33,9 @@ namespace FileStoringService.Infrastructure.Storage
             return fullPath;
         }
 
+        /// <summary>
+        /// Читает файл по указанному пути.
+        /// </summary>
         public async Task<byte[]?> ReadFileAsync(string filePath, CancellationToken ct = default)
         {
             return File.Exists(filePath)
