@@ -3,17 +3,35 @@
 *.suo
 *.userosscache
 *.sln.docstates
+*.vcxproj.user
+.vs/
 
 # Build folders
 bin/
 obj/
+*.db
+*.cache
+
+# NuGet
+*.nupkg
+*.nuget/
 
 # VS Code
 .vscode/
 
 # Docker
 *.log
+docker-compose.override.yml
+**/docker-compose.override.yml
 
 # OS files
 .DS_Store
 Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.temp
+
+# JetBrains Rider (если вдруг кто-то будет использовать)
+.idea/
